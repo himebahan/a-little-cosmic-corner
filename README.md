@@ -3,7 +3,7 @@
 A little strarry website with many messages, night star vibes and a little of thinking, perhaps philosophy.
 # Some Details on the Project
 
-Ahem, so this project has two dimensions, the one currently developed and ready for use is the second one, to seperate them(and to add a touch of mystery) the website starts on a passowrd gate. The password is just a trivia fact question that you can look up ~~ ~~dont say i told u, its def not cosmic latte~~ ~~. Afterwards is the main interface! Where you'll be met with letters a little side lunar widget with a little suprise on the closing page, take your time to explore!
+Ahem, so this project has two dimensions, the one currently developed and ready for use is the second one, to seperate them(and to add a touch of mystery) the website starts on a password gate. The password is just a trivia fact question that you can look up ~~ ~~dont say i told u, its def not "cosmic latte"~~ ~~. Afterwards is the main interface! Where you'll be met with letters a little side lunar widget with a little surprise on the closing page, take your time to explore!
 
 # Tech Stack
 
@@ -30,6 +30,10 @@ AI was used for troubleshooting purposes as well as help with the little Javascr
 ![ss3](./ss3.png)
 
 ![sslast](./sslast.png)
+
+### Extra Notes:
+
+This project initially was a birthday present for a dear friend of mine, but seeing the deadline of The Northern Challenge added to my perfectionism and high scope, I decided to add a second dimension to it by making it this, a little cosmic corner.
 
 
 <!--to dos and scopes
