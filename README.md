@@ -24,6 +24,13 @@ AI was used for troubleshooting purposes as well as help with the little Javascr
 
 # Screenshots:
 
+![ss1](./Screenshot%202026-12-06%203.58.42%20PM.png)
+
+![ss2](./ss2.png)
+![ss3](./ss3.png)
+
+![sslast](./sslast.png)
+
 
 <!--to dos and scopes
 find rhe "gothic" font
