@@ -1,4 +1,4 @@
-# dear-7oda
+# A Little Cosmic Corner
 A birthday present for a dear someone
 
 <!--to dos and scopes
