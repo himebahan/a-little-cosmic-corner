@@ -153,4 +153,320 @@
         </div>
       </aside>
 
-     
+      <!-- CENTER CARD-->
+      <main class="center-letter-card">
+        <h1 style="margin: 4px;">Life is such an interesting journey isnt it?</h1>
+        <h2 id="celeb-greeting">Hellows friend</h2>
+        <p>Today is a very special day, check the date!</p>
+        <p>Now you might have been wondering, what's so special about this date? (Unless the universe was feeling fancy and today was actually an exceptionally super duper special day.) My answer is that it doesn't need a reason to be special! Our days are blank canvases that get paint thrown at them as time progresses, and it's us and our intention that give them value and guide stray splashes into graceful brush strokes. So look at the date again, gaze at it, and decide it's special!</p>
+
+        <div style="display: flex; align-items: center; gap: 12px; margin-top: 14px;">
+          <img style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover;" src="./assets pics and videos/catplaceholder.jpg" alt="cute cat" onerror="this.style.display='none';">
+          <p style="margin: 0; font-size: 14px; color: #333;">Scroll through the letter titles and have fun! Wish ya calm readings, maybe you'll read some thought provoking lines:)
+            (all letters written by me, with love<3).</p>
+        </div>
+
+        <div style="margin-top: 18px; border-top: 1px dashed #666; padding-top: 14px;">
+          <p style="margin: 0 0 8px 0;">Letters on the shelf (scroll &amp; click a title):</p>
+          <div
+            id="letter-shelf"
+            style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; white-space: nowrap;">
+          </div>
+
+          <div
+            id="letter-reader"
+            style="background: #f8f7f4; border: 1px solid #bbb; border-radius: 14px; padding: 16px; margin-top: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+              <h3 id="reader-title" style="margin: 0; color: #111;"></h3>
+              <span id="reader-meta" style="font-size: 12px; color: #666;"></span>
+            </div>
+            <div
+              id="reader-body"
+              style="margin-top: 10px; font-weight: normal; font-size: 14px; line-height: 1.6; color: #222; white-space: pre-line;">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+          <button
+            type="button"
+            class="mini-btn gold"
+            style="padding: 8px 16px; font-size: 13px;"
+            onclick="
+              var name = document.getElementById('user-name').value.trim() || 'friend';
+              document.getElementById('closing-name').innerText = name;
+              document.getElementById('celeb-card').style.display = 'none';
+              document.getElementById('closing-card').style.display = 'block';
+              redrawConstellation();
+            ">
+            Continue to Closing ->
+          </button>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- CLOSING PAGE  -->
+  <div id="closing-card" style="display: none; color: black; border: solid; border-style: dotted; padding: 24px; width: 520px; max-width: 90vw; border-radius: 20px; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: white; text-align: center; z-index: 2;">
+    <h1 style="margin: 4px;">Before you go, <span id="closing-name">friend</span>...</h1>
+    <p style="font-size: 14px; color: #333; margin-bottom: 12px;">
+      Thank you so much for stopping by and reviewing my little corner of the internet. Click inside the box to place stars and connect your own constellation!
+    </p>
+
+    <canvas id="sky-canvas" width="460" height="200" style="max-width: 100%; background: #090a14; border-radius: 14px; border: 2px solid #D3AF37; cursor: crosshair; display: block; margin: 0 auto 12px auto;"></canvas>
+
+    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;">
+      <button type="button" class="mini-btn" style="background:#f0ece1;color:#111;border:1px solid #333;" onclick="undoLastStar()">Undo Star ↩</button>
+      <button type="button" class="mini-btn" style="background:#eee;color:#111;border:1px solid #333;" onclick="clearConstellation()">Clear Sky</button>
+      <button type="button" class="mini-btn gold" onclick="downloadConstellation()">Save PNG 💾</button>
+      <button
+        type="button"
+        class="mini-btn"
+        onclick="
+          document.getElementById('closing-card').style.display = 'none';
+          document.getElementById('celeb-card').style.display = 'block';
+        ">
+        Back to the letters
+      </button>
+    </div>
+    <p style="font-size: 12px; color: #666; margin-top: 12px; margin-bottom: 0;">Don't forget to smile today &lt;3</p>
+  </div>
+
+  <script>
+    // time and date
+    var now = new Date();
+    document.getElementById("live-clock").innerText =
+      now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+    // letters data
+    const ON_SITE_LETTERS = [
+      {
+        id: "blank-canvas",
+        title: "the moon turns blue",
+        body: `Hey {{name}},
+
+There's a quote I once stumbled upon by W.H. Auden, it said: "But once in a while the odd thing happnes, Once in a while the dream comes true, And the whole pattern of life is altered. Once in a while the moon turns blue." and it really made me think and go like "wowsies, isn't that true?". Our lives have this mundane pattern usually, where nothing is mad fun or crazy or even exceptionally beautiful. Sometimes we feel like we yearn for something out of the capability of our minds. But then one random day, something happens, a change a decision or a random something that happened and changed your life upside down. It's like you've got brand new eyes to look at a brand new version of your same usual life. Because truly, between all of this life's routine, lows and just robotic mechanisms, between it's monochrome days and dull skies, once in a while, the moon turns blue.`
+      },
+      {
+        id: "cosmic-latte",
+        title: "could you define hope?",
+        body: `Hi {{name}},
+
+People have different perspectives of hope. It's a really interesting concept to think about. But hope for me, is whatever Emily and Caitlins were talking about when they wrote those poems. Emily says: “Hope” is the thing with feathers -
+That perches in the soul -
+And sings the tune without the words -
+And never stops - at all -
+
+And sweetest - in the Gale - is heard -
+And sore must be the storm -
+That could abash the little Bird
+That kept so many warm -
+
+ Then Caitlin writes back:
+ 
+Hope is not the thing with feathers
+That comes home to roost
+When you need it most.
+
+Hope is an ugly thing
+With teeth and claws and
+Patchy fur that’s seen some shit.
+
+It’s what thrives in the discards
+And survives in the ugliest parts of our world,
+Able to find a way to go on
+When nothing else can even find a way in.
+
+It’s the gritty, nasty little carrier of such
+diseases as
+optimism, persistence,
+Perseverance and joy,
+Transmissible as it drags its tail across
+your path
+and 
+bites you in the ass.
+
+Hope is not some delicate, beautiful bird,
+Emily.
+It’s a lowly little sewer rat
+That snorts pesticides like they were
+Lines of coke and still
+Shows up on time to work the next day
+Looking no worse for wear.
+
+And then to add to that I once read: "People speak of hope as if it is this delicate, ephemeral thing made of whispers and spider's webs. It's not. Hope has dirt on her face, blood on her knuckles, the grit of the cobblestones in her hair, and just spat out a tooth as she rises for another go."
+So truly? What is hope? If not this complex human feeling of determined denial and sweet belief? I think we should all have hope, life without hope would be suffocation, hope in everything basically, just hope. There's a line of Arabic petry I really love bout this that would be roughly translated to the following: "I console myself with hopes, I await them; how narrow life would be without the expanse of hope."`
+      },
+      {
+        id: "behind-the-scenes",
+        title: "revolutionary art",
+        body: `Hey {{name}},
+
+"If no one sees your art, it's still a revolution. You freed yoruself, right?" is a quote by Jajiya John I once happened to read. and as simple the thought is, isn't it pretty how art is a form of revolution? Even on a tiny scale, to oneself, the act of pouring what's inside and what's threatening to leak to art and beauty. Oh dear tell me how humanly fragile is that?`
+      }
+    ];
+
+    let activeLetterId = ON_SITE_LETTERS[0].id;
+
+    function getCurrentVisitorName() {
+      const input = document.getElementById("user-name");
+      return (input && input.value.trim()) ? input.value.trim() : "friend";
+    }
+
+    function renderLetterShelf() {
+      const shelf = document.getElementById("letter-shelf");
+      if (!shelf) return;
+      shelf.innerHTML = "";
+
+      ON_SITE_LETTERS.forEach((letter) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.innerText = letter.title;
+        const isActive = letter.id === activeLetterId;
+
+        btn.style.cssText = `
+          flex: 0 0 auto;
+          padding: 8px 14px;
+          border-radius: 999px;
+          cursor: pointer;
+          font-weight: bold;
+          font-size: 13px;
+          border: 1.5px solid ${isActive ? "#111" : "#888"};
+          background: ${isActive ? "#111" : "#fff"};
+          color: ${isActive ? "#D3AF37" : "#111"};
+        `;
+
+        btn.onclick = function () {
+          activeLetterId = letter.id;
+          renderLetterShelf();
+          renderActiveLetter();
+        };
+
+        shelf.appendChild(btn);
+      });
+    }
+
+    function renderActiveLetter() {
+      const letter = ON_SITE_LETTERS.find((item) => item.id === activeLetterId) || ON_SITE_LETTERS[0];
+      const visitorName = getCurrentVisitorName();
+      const renderedText = letter.body.replaceAll("{{name}}", visitorName);
+
+      const titleEl = document.getElementById("reader-title");
+      const metaEl = document.getElementById("reader-meta");
+      const bodyEl = document.getElementById("reader-body");
+
+      if (titleEl) titleEl.innerText = letter.title;
+      if (metaEl) metaEl.innerText = letter.tag || "";
+      if (bodyEl) bodyEl.innerText = renderedText;
+    }
+
+    // Left panel
+    const SKY_PROMPTS = [
+      "Cosmic Latte (#FFF8E7) is the averaged visible color of light from over 200,000 galaxies.",
+      "A 'blue moon' usually refers to a second full moon in a single calendar month—rare because lunar cycles are ~29.53 days.",
+      "Step outside for 60 seconds and find the brightest star or planet visible before heading back to your screen."
+    ];
+    let skyPromptIndex = 0;
+
+    function getLunarInfo(dateObj) {
+      const synodicMonth = 29.530588853;
+      const refNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+      const currentMs = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 12, 0, 0);
+      const daysSince = (currentMs - refNewMoon) / 86400000;
+      const age = ((daysSince % synodicMonth) + synodicMonth) % synodicMonth;
+      const illumination = Math.round(((1 - Math.cos((age / synodicMonth) * Math.PI * 2)) / 2) * 100);
+
+      let phaseName = "New Moon";
+      if (age < 1.85) phaseName = "New Moon";
+      else if (age < 7.38) phaseName = "Waxing Crescent";
+      else if (age < 9.22) phaseName = "First Quarter";
+      else if (age < 14.77) phaseName = "Waxing Gibbous";
+      else if (age < 16.61) phaseName = "Full Moon";
+      else if (age < 22.15) phaseName = "Waning Gibbous";
+      else if (age < 23.99) phaseName = "Last Quarter";
+      else phaseName = "Waning Crescent";
+
+      const fullMoonAge = synodicMonth / 2;
+      const daysToFull = age <= fullMoonAge
+        ? (fullMoonAge - age)
+        : (synodicMonth - age + fullMoonAge);
+
+      return { phaseName, age: age.toFixed(1), illumination, daysToFull: Math.ceil(daysToFull) };
+    }
+
+    function renderMoonPanel() {
+      const el = document.getElementById("moon-readout");
+      if (!el) return;
+      const info = getLunarInfo(new Date());
+      el.innerHTML =
+        "<strong>Phase:</strong> " + info.phaseName + "<br>" +
+        "<strong>Illumination:</strong> ~" + info.illumination + "%<br>" +
+        "<strong>Lunar Age:</strong> Day " + info.age + " of 29.5<br>" +
+        "<strong>Next Full Moon:</strong> in ~" + info.daysToFull + " day(s)";
+    }
+
+    function cycleSkyPrompt() {
+      const el = document.getElementById("sky-prompt-text");
+      if (!el) return;
+      el.innerText = SKY_PROMPTS[skyPromptIndex % SKY_PROMPTS.length];
+      skyPromptIndex++;
+    }
+
+    // Constellation drawing 
+    const stars = [];
+    const canvas = document.getElementById("sky-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function redrawConstellation() {
+      ctx.fillStyle = "#090a14";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < stars.length; i++) {
+        if (i > 0) {
+          ctx.strokeStyle = "rgba(211, 175, 55, 0.6)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(stars[i - 1].x, stars[i - 1].y);
+          ctx.lineTo(stars[i].x, stars[i].y);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#D3AF37";
+        ctx.beginPath();
+        ctx.arc(stars[i].x, stars[i].y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    canvas.addEventListener("click", function (e) {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+      stars.push({ x, y });
+      redrawConstellation();
+    });
+
+    function undoLastStar() {
+      stars.pop();
+      redrawConstellation();
+    }
+
+    function clearConstellation() {
+      stars.length = 0;
+      redrawConstellation();
+    }
+
+    function downloadConstellation() {
+      const link = document.createElement("a");
+      link.download = "my-constellation.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    renderMoonPanel();
+    cycleSkyPrompt();
+    redrawConstellation();
+  </script>
+
+</body>
+</html>
