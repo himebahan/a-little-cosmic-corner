@@ -1,5 +1,29 @@
 # A Little Cosmic Corner
-A birthday present for a dear someone
+~~ ~~(A birthday present for a dear someone)~~ ~~
+A little strarry website with many messages, night star vibes and a little of thinking, perhaps philosophy.
+# Some Details on the Project
+
+Ahem, so this project has two dimensions, the one currently developed and ready for use is the second one, to seperate them(and to add a touch of mystery) the website starts on a passowrd gate. The password is just a trivia fact question that you can look up ~~ ~~dont say i told u, its def not cosmic latte~~ ~~. Afterwards is the main interface! Where you'll be met with letters a little side lunar widget with a little suprise on the closing page, take your time to explore!
+
+# Tech Stack
+
+* Github Codespaces
+* Mainly html
+
+nothing else much i guess? this was a very simple project
+
+
+# Running the Project
+
+To try it, just click this link (will come back to this after i put it to github pages)
+
+
+# AI Usage
+
+AI was used for troubleshooting purposes as well as help with the little Javascript used for the "Tonights's moon" widget.
+
+# Screenshots:
+
 
 <!--to dos and scopes
 find rhe "gothic" font
