@@ -1,7 +1,7 @@
 # dear-7oda
 A birthday present for a dear someone
 
-to dos and scopes
+<!--to dos and scopes
 find rhe "gothic" font
 1 password page
 2 welcome page
