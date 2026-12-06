@@ -15,7 +15,7 @@ nothing else much i guess? this was a very simple project
 
 # Running the Project
 
-To try it, just click this link (will come back to this after i put it to github pages)
+To try it, just click this link to open it in your browser: https://himebahan.github.io/a-little-cosmic-corner/
 
 
 # AI Usage
